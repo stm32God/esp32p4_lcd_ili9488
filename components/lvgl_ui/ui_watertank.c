@@ -18,7 +18,7 @@
 #include "lv_conf.h"
 #include "ui_anim_gif.h"
 #include "space.h"
-
+#include <inttypes.h>
 /***
  * /LVGL 
  * 图片要白底否则不成功
@@ -104,8 +104,9 @@ lv_obj_t * ui_scr_setting = NULL;
 bool ui_screen_flag = true;   // false=主界面 true=设置界面
 static lv_obj_t * lab_task_list_label = NULL;
 static volatile bool g_task_dirty = false;
-static char g_task_buf[2048] = {0};
-
+//static char g_task_buf[2048] = {0};
+static char g_tasklist_buf[2048] = {0};
+static uint8_t g_tasklist_update_flag = 0;
 
 /***
  * @brief 创建UI界面 LVGL 8.3.11
@@ -727,7 +728,7 @@ lv_obj_clear_flag(ui_scr_setting, LV_OBJ_FLAG_SCROLLABLE);
     lab_task_list_label = lv_label_create(ui_scr_setting);
     lv_obj_set_width(lab_task_list_label, 400);
     lv_label_set_long_mode(lab_task_list_label, LV_LABEL_LONG_WRAP);
-    lv_obj_align(lab_task_list_label, LV_ALIGN_TOP_MID,0,40);
+    lv_obj_align(lab_task_list_label, LV_ALIGN_TOP_MID,0,10);
     lv_obj_set_style_text_font(lab_task_list_label, &lv_font_montserrat_14,0);
     lv_obj_set_style_text_color(lab_task_list_label, lv_color_hex(0x001F),0);
     lv_obj_set_style_text_line_space(lab_task_list_label,4,0);
@@ -739,7 +740,7 @@ void print_task_list(void)
         return;
     if(g_task_dirty)
     {
-        lv_label_set_text(lab_task_list_label, g_task_buf);
+        lv_label_set_text(lab_task_list_label, g_tasklist_buf);
         g_task_dirty = false;
     }
 }
@@ -752,15 +753,59 @@ void ui_screen_switch(void)
 
    // print_task_list();
 }
+
 void task_collect_tasklist(void *arg)
 {
     (void)arg;
     while(1)
     {
-        vTaskList(g_task_buf);
+       // vTaskList(g_task_buf);
+       print_task_list_pretty();
         g_task_dirty = true;
-        ESP_LOGI("TASK", "\n%s", g_task_buf);
-        vTaskDelay(pdMS_TO_TICKS(500));
+        vTaskDelay(pdMS_TO_TICKS(1000));
     }
 }
 // xTaskCreate(task_collect_tasklist, "tsk_collect", 2048, NULL, 1, NULL);
+ 
+static void print_task_list_pretty(void)
+{
+    TaskStatus_t *pxTaskStatusArray;
+    UBaseType_t uxArraySize, x;
+    uint32_t ulTotalRunTime;
+    char line_buf[128];
+
+    uxArraySize = uxTaskGetNumberOfTasks();
+    pxTaskStatusArray = pvPortMalloc(uxArraySize * sizeof(TaskStatus_t));
+    if (pxTaskStatusArray == NULL) return;
+    uxArraySize = uxTaskGetSystemState(pxTaskStatusArray, uxArraySize, &ulTotalRunTime);
+
+    memset(g_tasklist_buf, 0, sizeof(g_tasklist_buf));
+    strcat(g_tasklist_buf, "Name         St   Prio  Stack    Num\n");
+    strcat(g_tasklist_buf, "-------------------------------------\n");
+
+    for (x = 0; x < uxArraySize; x++)
+    {
+        char cState;
+        switch (pxTaskStatusArray[x].eCurrentState)
+        {
+            case eRunning:   cState = 'X'; break;
+            case eReady:     cState = 'R'; break;
+            case eBlocked:   cState = 'B'; break;
+            case eSuspended: cState = 'S'; break;
+            case eDeleted:   cState = 'D'; break;
+            default:         cState = '?'; break;
+        }
+        snprintf(line_buf, sizeof(line_buf),
+            "%-12s %c %6lu %6lu %6lu\n",
+            pxTaskStatusArray[x].pcTaskName,
+            cState,
+            (unsigned long)pxTaskStatusArray[x].uxCurrentPriority,
+            (unsigned long)pxTaskStatusArray[x].usStackHighWaterMark,
+            (unsigned long)pxTaskStatusArray[x].xTaskNumber
+        );
+        strncat(g_tasklist_buf, line_buf, sizeof(g_tasklist_buf)-1);
+    }
+    vPortFree(pxTaskStatusArray);
+    g_tasklist_update_flag = 1;
+}
+
