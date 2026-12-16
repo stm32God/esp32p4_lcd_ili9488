@@ -44,12 +44,12 @@ void app_main(void)
   //  lvgl_sem = xSemaphoreCreateMutex();  // 创建互斥信号量
     display_brightness_set(200);//设置背光为100%
    // init_upload();
-    xTaskCreate(lvgl_handler_task,   "lvgl_ui",        12288,  NULL, 2, NULL);  
-    xTaskCreate(ui_screen_switch_task, "ui_switch", 3072, NULL, 1, NULL);
-     xTaskCreate(task_collect_tasklist, "tsk_collect", 4096, NULL, 1, NULL);
+    xTaskCreate(lvgl_handler_task,       "task_lvgl",        12288,  NULL, 2, NULL);  
+    xTaskCreate(ui_screen_switch_task,   "task_swit", 3072, NULL, 1, NULL);
+     xTaskCreate(task_collect_tasklist,  "task_coll", 4096, NULL, 1, NULL);
     boot_screen_create();
     vTaskDelay(pdMS_TO_TICKS(100));
-
+/*** 
     boot_screen_update(5, "mutex init ok...");
     vTaskDelay(pdMS_TO_TICKS(1500));
     boot_screen_update(10, "uart dtu init ok...");
@@ -71,22 +71,23 @@ void app_main(void)
     boot_screen_update(85, "Prepare UI...");
     vTaskDelay(pdMS_TO_TICKS(1500));
     boot_screen_update(100, "Boot Success");
+    ****/
     vTaskDelay(pdMS_TO_TICKS(500));
     // 销毁开机页面
     boot_screen_finish();
  // lv_timer_create(sensor_ui_timer_cb, 50, NULL);  
 // 创建8个任务，优先级分配
-xTaskCreate(dtu_receive_task,    "dtu_uart",       4096,   NULL, 12, NULL);
-xTaskCreate(ec11_task,           "ec11_task",      4096,   NULL, 11, NULL);
-xTaskCreate(sr04t_task,          "sr04t",          3072,   NULL, 10, NULL);
-xTaskCreate(sensor_task,         "sensor",         4096,   NULL, 9, NULL);
-xTaskCreate(button_driver_task,  "button_driver",  4096,   NULL, 8, NULL);
-xTaskCreate(act_task,            "act_task",       4096,   NULL, 7, NULL);
-xTaskCreate(lcd_task,            "lcd_task",       4096,   NULL, 6, NULL);
-xTaskCreate(restart_task,        "restart_task",   4096,   NULL, 5, NULL);
-xTaskCreate(upload_task,         "upload",         8192,   NULL, 4, NULL);
+xTaskCreate(dtu_receive_task,    "task_dtu0",      4096,   NULL, 12, NULL);
+xTaskCreate(ec11_task,           "task_ec11",      4096,   NULL, 11, NULL);
+xTaskCreate(sr04t_task,          "task_sr04",      3072,   NULL, 10, NULL);
+xTaskCreate(sensor_task,         "task_snor",      4096,   NULL, 9, NULL);
+xTaskCreate(button_driver_task,  "task_bton",       4096,   NULL, 8, NULL);
+xTaskCreate(act_task,            "task_acot",       4096,   NULL, 7, NULL);
+xTaskCreate(lcd_task,            "task_lcdv",       4096,   NULL, 6, NULL);
+xTaskCreate(restart_task,        "task_rest",       4096,   NULL, 5, NULL);
+xTaskCreate(upload_task,         "task_load",         8192,   NULL, 4, NULL);
 //xTaskCreate(lvgl_handler_task,   "lvgl_ui",        12288,  NULL, 2, NULL);  
-xTaskCreate(auto_reboot_task,   "auto_reboot",    2048,   NULL, 3,NULL);
+xTaskCreate(auto_reboot_task,    "task_auto",    2048,   NULL, 3,NULL);
 init_upload();
 vTaskDelay(pdMS_TO_TICKS(300));
 lv_timer_create(sensor_ui_timer_cb, 50, NULL);  

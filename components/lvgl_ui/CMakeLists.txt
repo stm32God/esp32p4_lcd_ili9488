@@ -3,6 +3,7 @@ idf_component_register(SRCS
                             "iconfont_24.c" 
                              "lv_font_24.c" 
                               "lv_font_Chinese_24.c" 
+                              "lv_font_dejavu_mono_14.c" 
                               "lv_font_Chinese_36.c" 
                               "ui_anim_gif.c"
                               "space.c"

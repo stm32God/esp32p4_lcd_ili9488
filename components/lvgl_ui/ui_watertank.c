@@ -26,7 +26,7 @@
  * 否则不成功这点透明
 ***/
 
-
+LV_FONT_DECLARE(lv_font_dejavu_mono_14);
 LV_FONT_DECLARE(lv_font_Chinese_36);
 LV_FONT_DECLARE(lv_font_Chinese_24);
 LV_FONT_DECLARE(lv_font_Chinese_20);
@@ -718,21 +718,15 @@ lv_obj_add_flag(ui_scr_setting, LV_OBJ_FLAG_CLICKABLE);
 lv_obj_clear_flag(ui_scr_setting, LV_OBJ_FLAG_SCROLLABLE);
     
 
-    lv_obj_t * lab_title = lv_label_create(ui_scr_setting);
-    lv_label_set_text(lab_title, "智能水肥管理");
-    lv_obj_align(lab_title, LV_ALIGN_TOP_MID, 0, 20);
-    lv_obj_set_style_text_font(lab_title, &lv_font_Chinese_36, 0);
-    lv_obj_set_style_text_color(lab_title, lv_color_hex(0x39ff14), 0);
 
     // ===== 【只在这里创建一次label！！】=====
     lab_task_list_label = lv_label_create(ui_scr_setting);
     lv_obj_set_width(lab_task_list_label, 400);
     lv_label_set_long_mode(lab_task_list_label, LV_LABEL_LONG_WRAP);
     lv_obj_align(lab_task_list_label, LV_ALIGN_TOP_MID,0,10);
-    lv_obj_set_style_text_font(lab_task_list_label, &lv_font_montserrat_14,0);
-    lv_obj_set_style_text_color(lab_task_list_label, lv_color_hex(0x001F),0);
-    lv_obj_set_style_text_line_space(lab_task_list_label,4,0);
-
+    lv_obj_set_style_text_font(lab_task_list_label, &lv_font_dejavu_mono_14,0);
+    lv_obj_set_style_text_color(lab_task_list_label, lv_color_hex(0x00bbff),0);
+    lv_obj_set_style_text_line_space(lab_task_list_label,1,0);
 }
 void print_task_list(void)
 {
@@ -759,9 +753,10 @@ void task_collect_tasklist(void *arg)
     (void)arg;
     while(1)
     {
-       // vTaskList(g_task_buf);
+      //  vTaskList(g_tasklist_buf);
        print_task_list_pretty();
         g_task_dirty = true;
+       //  ESP_LOGI("ipc1_task","%s", g_tasklist_buf);
         vTaskDelay(pdMS_TO_TICKS(1000));
     }
 }
@@ -780,11 +775,27 @@ static void print_task_list_pretty(void)
     uxArraySize = uxTaskGetSystemState(pxTaskStatusArray, uxArraySize, &ulTotalRunTime);
 
     memset(g_tasklist_buf, 0, sizeof(g_tasklist_buf));
-    strcat(g_tasklist_buf, "Name         St   Prio  Stack    Num\n");
-    strcat(g_tasklist_buf, "-------------------------------------\n");
+    strcat(g_tasklist_buf, "Name                 St   Prio     Stack       Num\n");
+ //   strcat(g_tasklist_buf, "-----------------------------------------------------------------\n");
 
     for (x = 0; x < uxArraySize; x++)
+    {   
+        const char *print_name = pxTaskStatusArray[x].pcTaskName;
+        if(strcmp(pxTaskStatusArray[x].pcTaskName, "ipc1") == 0)
     {
+        print_name = "task_ipc1";
+        // ESP_LOGI("ipc1_task","%s", print_name);
+    }else if(strcmp(pxTaskStatusArray[x].pcTaskName, "ipc0") == 0)
+    {  // ESP_LOGI("ipc0_task","%s", print_name);
+        print_name = "task_ipc0";
+    }else if(strcmp(pxTaskStatusArray[x].pcTaskName, "IDLE0") == 0)
+    {
+        print_name = "task_ide0";
+    }else if(strcmp(pxTaskStatusArray[x].pcTaskName, "IDLE1") == 0)
+    {
+        print_name = "task_ide1";
+    }
+
         char cState;
         switch (pxTaskStatusArray[x].eCurrentState)
         {
@@ -795,9 +806,10 @@ static void print_task_list_pretty(void)
             case eDeleted:   cState = 'D'; break;
             default:         cState = '?'; break;
         }
+      
         snprintf(line_buf, sizeof(line_buf),
-            "%-12s %c %6lu %6lu %6lu\n",
-            pxTaskStatusArray[x].pcTaskName,
+          "%-20s %c   %4lu %10lu %8lu\n",
+            print_name,
             cState,
             (unsigned long)pxTaskStatusArray[x].uxCurrentPriority,
             (unsigned long)pxTaskStatusArray[x].usStackHighWaterMark,
