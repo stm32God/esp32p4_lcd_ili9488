@@ -775,7 +775,7 @@ static void print_task_list_pretty(void)
     if (pxTaskStatusArray == NULL) return;
     uxArraySize = uxTaskGetSystemState(pxTaskStatusArray, uxArraySize, &ulTotalRunTime);
     memset(g_tasklist_buf, 0, sizeof(g_tasklist_buf));
-    strcat(g_tasklist_buf, "Name              St   Prio   Stack     Num\n");
+    strcat(g_tasklist_buf, "#39ff14 Name                   St   Prio    Stack      Num\n");
     for (x = 0; x < uxArraySize; x++)
     {   
         const char *print_name = pxTaskStatusArray[x].pcTaskName;
@@ -820,7 +820,7 @@ static void print_task_list_pretty(void)
  
         snprintf(line_buf, sizeof(line_buf),
         //          "%-20s %c   %s %4lu %10lu %#888888 8lu\n",
-         "%s%-15s   %c %4lu %10lu %8lu#\n",
+         "%s%-20s   %c %4lu %10lu %8lu#\n",
             row_color,
             print_name,
             cState,
