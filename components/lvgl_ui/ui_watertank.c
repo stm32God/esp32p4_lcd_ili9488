@@ -25,7 +25,6 @@
  * 图像转换为 CF_TRUE_COLOR_ALPHA 转换！
  * 否则不成功这点透明
 ***/
-
 LV_FONT_DECLARE(lv_font_dejavu_mono_14);
 LV_FONT_DECLARE(lv_font_Chinese_36);
 LV_FONT_DECLARE(lv_font_Chinese_24);
@@ -268,15 +267,12 @@ lv_obj_set_style_text_font(icon_light, &lv_font_24, 0);
 lv_obj_set_style_text_color(icon_light, lv_color_hex(0x001F), 0);
 lv_obj_set_pos(icon_light, 300, 70);
 
-
-
-
 // ===== 新增：水位高度标签 =====
 ui_water_height_label = lv_label_create(ui_scr_watertank);
 lv_obj_set_style_text_align(ui_water_height_label, LV_TEXT_ALIGN_CENTER, 0);
 // 往下偏移一点，在百分比下面
 lv_obj_align_to(ui_water_height_label, ui_water_gauge, LV_ALIGN_CENTER, -123, 5);
-// 可以换小一号字体，比如 &lv_font_Chinese_16
+// 可以换小一号字体，比如 &lv_font_Chinese_16 ui_water_height_label
 lv_obj_set_style_text_font(ui_water_height_label, &lv_font_Chinese_24, 0);
 lv_obj_set_style_text_color(ui_water_height_label, lv_color_hex(0xcc0000), 0);
 
@@ -287,27 +283,12 @@ lv_obj_set_style_text_color(icon_height, lv_color_hex(0xcc0000), 0);
 // 直接指定坐标：x=20, y=20
 lv_obj_set_pos(icon_height, 230, 132);
 
-
-
-
-
 //临时数据
 gauge_tmp= lv_label_create(ui_scr_watertank);
 lv_obj_set_style_text_align(gauge_tmp, LV_TEXT_ALIGN_CENTER, 0);
 lv_obj_align_to(gauge_tmp, ui_water_gauge, LV_ALIGN_CENTER, -15, 30);//x较少向左,y0XFFE0-20
 lv_obj_set_style_text_font(gauge_tmp, &lv_font_Chinese_24, 0);
 lv_obj_set_style_text_color(gauge_tmp, lv_color_hex(0x001F), 0);
-//lv_label_set_text(gauge_tmp, "0 %");
-
-/** 
-lv_obj_t *icon_tmp = lv_label_create(ui_scr_watertank);
-lv_label_set_text(icon_tmp, "\xEE\x98\x8F"); // EE988F
-lv_obj_set_style_text_font(icon_tmp, &iconfont_24, 0);
-lv_obj_set_style_text_color(icon_tmp, lv_color_hex(0x00bb00), 0);
-// 直接指定坐标：x=20, y=20
-lv_obj_set_pos(icon_tmp, 380, 190);
-****/
-
 
 // 2. 文字标签（小字，独立位置）
 gauge_tip = lv_label_create(ui_scr_watertank);
@@ -323,13 +304,13 @@ lv_obj_set_style_text_color(icon_gauge_tip, lv_color_hex(0x00bb00), 0);
 // 直接指定坐标：x=20, y=20
 lv_obj_set_pos(icon_gauge_tip, 235, 170);
 
-/**
- * @brief 水位滑动条
+/*****************************************************
+ * ***********@brief 水位滑动条
  * @param water_slider 水位滑动条
  * @param label_water 水位标签
  * @param icon_valve 水箱图标
  * 一下代码都是水位滑动条的代码
- */
+ ****************************************************/
 //水位滑动条
     water_slider = lv_bar_create(ui_scr_watertank);
     lv_obj_set_size(water_slider, 238, 100);//238, 100
@@ -353,14 +334,6 @@ lv_obj_set_pos(icon_gauge_tip, 235, 170);
     lv_obj_set_style_text_color(label_water, lv_color_hex(0x39ff14), 0);
 
  //水箱ui---------------
- /*** 
-lv_obj_t *icon_valve = lv_label_create(ui_scr_watertank);
-lv_label_set_text(icon_valve, "\xEE\x98\xA2"); // EE98A2
-lv_obj_set_style_text_font(icon_valve, &lv_font_24, 0);
-lv_obj_set_style_text_color(icon_valve, lv_color_hex(0xff3333), 0);
-// 直接指定坐标：x=20, y=20
-lv_obj_set_pos(icon_valve, 180, 75);
-***/
 //动态水位gif格式
     lv_obj_t *icon_valve_animimg = lv_animimg_create(ui_scr_watertank);
     lv_animimg_set_src(icon_valve_animimg, (const void **)water_gif, 50);

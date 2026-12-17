@@ -16,8 +16,7 @@ extern "C" {
                                 LV_FONT_DECLARE(lv_font_Chinese_20) \
                                 LV_FONT_DECLARE(lv_font_Chinese_24) \
                                 LV_FONT_DECLARE(iconfont_24)    \
-                                LV_FONT_DECLARE(lv_font_dejavu_mono_14);
-
+                                LV_FONT_DECLARE(lv_font_dejavu_mono_14) 
 
 
 
