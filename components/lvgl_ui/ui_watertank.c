@@ -215,6 +215,7 @@ lv_obj_set_style_border_opa(card_top, LV_OPA_COVER, 0);
 
      // ========== 中部主卡片（水位椭圆 + 环形仪表 同卡） ==========
      card_main = ui_create_card(ui_scr_watertank, 238, 150, 28);
+     lv_obj_clear_flag(card_main, LV_OBJ_FLAG_SCROLLABLE);//消除右侧滚动条
      lv_obj_set_pos(card_main, -10, 65);
      lv_obj_set_style_radius(card_main, 40, 0);// 圆角40
 
@@ -225,6 +226,7 @@ lv_obj_set_style_border_opa(card_main, LV_OPA_COVER, 0);
 
 // 环形仪表
     arc_depth= ui_create_card(ui_scr_watertank, 238, 150, 28);
+    lv_obj_clear_flag(arc_depth, LV_OBJ_FLAG_SCROLLABLE);//消除右侧滚动条
     lv_obj_set_pos(arc_depth, 230, 65);
     lv_obj_set_style_radius(arc_depth, 40, 0);// 圆角40
 
