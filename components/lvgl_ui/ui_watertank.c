@@ -158,14 +158,6 @@ lv_obj_set_style_border_opa(card_top, LV_OPA_COVER, 0);
      lv_obj_set_style_text_font(lab_dev_light, &lv_font_Chinese_24, 0);
      lv_obj_set_style_text_color(lab_dev_light, c_blue, 0);
 
-/*** 
-
-    icon_light = lv_label_create(ui_scr_watertank);
-    lv_label_set_text(icon_light, "\xEE\x9A\x91"); //EE9A91
-    lv_obj_set_style_text_font(icon_light, &lv_font_24, 0);
-    lv_obj_set_style_text_color(icon_light, lv_color_hex(0x001F), 0);
-    lv_obj_set_pos(icon_light, 75, 23);
-***/
      icon_light = lv_animimg_create(card_top);
     lv_animimg_set_src(icon_light, (const void **)light_gif, 10);
     lv_obj_align(icon_light, LV_ALIGN_BOTTOM_LEFT, 62, 5); 
@@ -173,10 +165,6 @@ lv_obj_set_style_border_opa(card_top, LV_OPA_COVER, 0);
     lv_animimg_set_duration(icon_light, 1000);
     lv_animimg_set_repeat_count(icon_light, LV_ANIM_REPEAT_INFINITE);
     lv_animimg_start(icon_light);
-
-
-
-
      // 中间：标题
      lab_title = lv_label_create(card_top);
      lv_label_set_text(lab_title, "智能水肥管理");
@@ -209,9 +197,6 @@ lv_obj_set_style_border_opa(card_top, LV_OPA_COVER, 0);
     lv_animimg_set_duration(animimg, 1000);
     lv_animimg_set_repeat_count(animimg, LV_ANIM_REPEAT_INFINITE);
    // lv_animimg_start(animimg);
-
-
-
 
      // ========== 中部主卡片（水位椭圆 + 环形仪表 同卡） ==========
      card_main = ui_create_card(ui_scr_watertank, 238, 150, 28);
@@ -706,17 +691,15 @@ if(tmp_data.water_percent != last_water_percent){
 
 void my_demo(void)
 {
-
-
-ui_scr_setting = lv_obj_create(NULL);
-lv_obj_set_size(ui_scr_setting, 480, 320);
-lv_obj_set_style_radius(ui_scr_setting, 40, 0);// 圆角40
-lv_obj_set_style_bg_opa(ui_scr_setting, LV_OPA_TRANSP, 0);// 想设置背景透明（screen不生效）
-lv_obj_set_style_border_color(ui_scr_setting, lv_color_hex(0x05070d), 0);
-lv_obj_set_style_border_width(ui_scr_setting, 2, 0);
-lv_obj_set_style_border_opa(ui_scr_setting, LV_OPA_COVER, 0);// 边框完全不透明
-lv_obj_add_flag(ui_scr_setting, LV_OBJ_FLAG_CLICKABLE);
-lv_obj_clear_flag(ui_scr_setting, LV_OBJ_FLAG_SCROLLABLE);
+    ui_scr_setting = lv_obj_create(NULL);
+    lv_obj_set_size(ui_scr_setting, 480, 320);
+    lv_obj_set_style_radius(ui_scr_setting, 40, 0);// 圆角40
+    lv_obj_set_style_bg_opa(ui_scr_setting, LV_OPA_TRANSP, 0);// 想设置背景透明（screen不生效）
+    lv_obj_set_style_border_color(ui_scr_setting, lv_color_hex(0x05070d), 0);
+    lv_obj_set_style_border_width(ui_scr_setting, 2, 0);
+    lv_obj_set_style_border_opa(ui_scr_setting, LV_OPA_COVER, 0);// 边框完全不透明
+    lv_obj_add_flag(ui_scr_setting, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_clear_flag(ui_scr_setting, LV_OBJ_FLAG_SCROLLABLE);
     // ===== 【只在这里创建一次label！！】=====
     lab_task_list_label = lv_label_create(ui_scr_setting);
     lv_obj_set_width(lab_task_list_label, 400);
@@ -830,7 +813,7 @@ static void print_task_list_pretty(void)
         );
 
        // strncat(g_tasklist_buf, line_buf, sizeof(g_tasklist_buf)-1);
-size_t remain = sizeof(g_tasklist_buf) - strlen(g_tasklist_buf) - 1;
+        size_t remain = sizeof(g_tasklist_buf) - strlen(g_tasklist_buf) - 1;
         if (remain > 0)
         {
             strncat(g_tasklist_buf, line_buf, remain);
@@ -842,7 +825,6 @@ size_t remain = sizeof(g_tasklist_buf) - strlen(g_tasklist_buf) - 1;
         }
     }
         //    lv_label_set_text(lab_task_list_label, g_tasklist_buf);
-
     vPortFree(pxTaskStatusArray);
     g_tasklist_update_flag = 1;
 }
