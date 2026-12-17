@@ -73,6 +73,7 @@ void boot_screen_update(int val, const char *tip)
 void boot_screen_finish(void)
 {
 if(scr_boot == NULL) return;
+    
      ui_watertank_create();//UI创建初始化
      my_demo();
      if(ui_scr_watertank == NULL)

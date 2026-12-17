@@ -119,23 +119,39 @@ lv_obj_t *row_label[8];
  */
 void ui_watertank_create(void)
 {
-    ui_scr_watertank = lv_obj_create(NULL);
+
+
+ui_scr_watertank = lv_obj_create(NULL);
 lv_obj_set_size(ui_scr_watertank, 480, 320);
-lv_obj_set_style_radius(ui_scr_watertank, 40, 0);// 圆角40
-lv_obj_set_style_bg_opa(ui_scr_watertank, LV_OPA_TRANSP, 0);// 想设置背景透明（screen不生效）
-lv_obj_set_style_border_color(ui_scr_watertank, lv_color_hex(0x05070d), 0);
-lv_obj_set_style_border_width(ui_scr_watertank, 2, 0);
-lv_obj_set_style_border_opa(ui_scr_watertank, LV_OPA_COVER, 0);// 边框完全不透明
+// 先清除全部样式，再设置属性！顺序很关键
+lv_obj_remove_style_all(ui_scr_watertank);
+lv_obj_set_style_bg_color(ui_scr_watertank, lv_color_hex(0xFFFFFF), 0);
+lv_obj_set_style_bg_opa(ui_scr_watertank, LV_OPA_COVER, 0);
+lv_obj_set_style_border_width(ui_scr_watertank, 0, 0);
+lv_obj_set_style_outline_width(ui_scr_watertank, 0, 0);
+lv_obj_set_style_shadow_width(ui_scr_watertank, 0, 0);
+
 lv_obj_add_flag(ui_scr_watertank, LV_OBJ_FLAG_CLICKABLE);
 lv_obj_clear_flag(ui_scr_watertank, LV_OBJ_FLAG_SCROLLABLE);
 
+
+lv_obj_t *full_bg = lv_obj_create(ui_scr_watertank);
+lv_obj_remove_style_all(full_bg);
+lv_obj_set_style_pad_all(full_bg, 0, 0); // 底板也清padding
+lv_obj_set_size(full_bg, 480, 320);
+lv_obj_set_pos(full_bg, -10, 0);
+lv_obj_set_style_bg_color(full_bg, lv_color_hex(0xFFFFFF), 0);
+lv_obj_set_style_bg_opa(full_bg, LV_OPA_COVER, 0);
+lv_obj_set_style_radius(full_bg, 0, 0);
+lv_obj_set_style_border_width(full_bg, 0, 0);
      // ========== 顶部卡片（设备 + 标题 + 阀门 同卡） ==========
      card_top = ui_create_card(ui_scr_watertank, 480, 70, 28);
+     lv_obj_clear_flag(card_top, LV_OBJ_FLAG_SCROLLABLE);
      lv_obj_set_pos(card_top, -10, -10);
      lv_obj_set_style_radius(card_top, 40, 0);// 圆角40
-
+   // lv_obj_set_style_scrollbar_width(full_bg, 0, 0);
 lv_obj_set_style_border_width(card_top, 2, 0);        // 边框粗细
-lv_obj_set_style_border_color(card_top, lv_color_hex(0x39ff14), 0); // 蓝色示例
+lv_obj_set_style_border_color(card_top, lv_color_hex(0x39ff14), 0); // 蓝色示例lv_color_hex(0x39ff14)
 lv_obj_set_style_border_opa(card_top, LV_OPA_COVER, 0);
 
      // 左侧：设备状态
@@ -346,6 +362,7 @@ lv_obj_set_pos(icon_gauge_tip, 235, 170);
 
 // 电压参数标签
 lv_obj_t *lab_bat = ui_create_card(ui_scr_watertank, 118, 93, 28);
+lv_obj_clear_flag(lab_bat, LV_OBJ_FLAG_SCROLLABLE);//消除右侧滚动条
 lv_obj_set_pos(lab_bat, -10, 217);
 lv_obj_set_style_radius(lab_bat, 20, 0);
 
@@ -376,6 +393,7 @@ lv_obj_align_to(ui_solar_voltage_label, lab_bat, LV_ALIGN_CENTER, 0, 10);//165
 
 // 温度参数标签
 lv_obj_t *card2 = ui_create_card(ui_scr_watertank, 118, 93, 28);
+lv_obj_clear_flag(card2, LV_OBJ_FLAG_SCROLLABLE);//消除右侧滚动条
 lv_obj_set_pos(card2, 110, 217);
 lv_obj_set_style_radius(card2, 20, 0);
 
@@ -407,6 +425,7 @@ lv_obj_align_to(ui_temperature_label, card2, LV_ALIGN_CENTER, 0, 10);//165
 
 // 环境湿度参数标签
 lv_obj_t *card3 = ui_create_card(ui_scr_watertank, 118, 93, 28);
+lv_obj_clear_flag(card3, LV_OBJ_FLAG_SCROLLABLE);//消除右侧滚动条
 lv_obj_set_pos(card3, 230, 217);
 lv_obj_set_style_radius(card3, 20, 0);
 
@@ -434,6 +453,7 @@ lv_obj_align(ui_humidity_label, LV_ALIGN_BOTTOM_MID, 0, 10);//LV_ALIGN_BOTTOM_MI
 lv_obj_align_to(ui_humidity_label, card3, LV_ALIGN_CENTER, 0, 10);//165
 //土壤湿度参数标签
 lv_obj_t *card4 = ui_create_card(ui_scr_watertank, 118, 93, 28);
+lv_obj_clear_flag(card4, LV_OBJ_FLAG_SCROLLABLE);//消除右侧滚动条
 lv_obj_set_pos(card4, 350, 217);//360
 lv_obj_set_style_radius(card4, 20, 0);
 // 边框：宽度 + 颜色
@@ -673,6 +693,8 @@ void my_demo(void)
     lv_obj_set_style_border_opa(ui_scr_setting, LV_OPA_COVER, 0);// 边框完全不透明
     lv_obj_add_flag(ui_scr_setting, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_clear_flag(ui_scr_setting, LV_OBJ_FLAG_SCROLLABLE);
+
+
     // ===== 【只在这里创建一次label！！】=====
     lab_task_list_label = lv_label_create(ui_scr_setting);
     lv_obj_set_width(lab_task_list_label, 400);
@@ -802,3 +824,16 @@ static void print_task_list_pretty(void)
     g_tasklist_update_flag = 1;
 }
 
+void test(void){
+
+lv_obj_t *full_bg = lv_obj_create(ui_scr_watertank);
+lv_obj_remove_style_all(full_bg);
+// 用百分比铺满，比写死坐标更稳
+lv_obj_set_size(full_bg, LV_PCT(400), LV_PCT(400));
+lv_obj_set_pos(full_bg, 0, 0);
+lv_obj_set_style_bg_color(full_bg, lv_color_hex(0xFFFFFF), 0);
+lv_obj_set_style_bg_opa(full_bg, LV_OPA_COVER, 0);
+lv_obj_set_style_radius(full_bg,0,0);
+lv_obj_set_style_border_width(full_bg,0,0);
+
+}

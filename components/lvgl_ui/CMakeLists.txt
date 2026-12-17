@@ -1,10 +1,10 @@
 idf_component_register(SRCS
                             "ui_watertank.c" 
-                            "iconfont_24.c" 
-                             "lv_font_24.c" 
-                              "lv_font_Chinese_24.c" 
-                              "lv_font_dejavu_mono_14.c" 
-                              "lv_font_Chinese_36.c" 
+                          #  "iconfont_24.c" 
+                          #   "lv_font_24.c" 
+                         #     "lv_font_Chinese_24.c" 
+                         #     "lv_font_dejavu_mono_14.c" 
+                          #    "lv_font_Chinese_36.c" 
                               "ui_anim_gif.c"
                               "space.c"
           #                ${ANIM_FRAME_SOURCES}
@@ -30,6 +30,11 @@ file(GLOB ANIM_FRAME_SOURCES "frame/anim_*.c"
                              "light/frame_*.c"
                              "space/space_*.c" 
                              "water/water_*.c" 
+                             "lv_font/iconfont_24.c"
+                             "lv_font/lv_font_24.c"
+                             "lv_font/lv_font_Chinese_24.c"
+                             "lv_font/lv_font_dejavu_mono_14.c"
+                             "lv_font/lv_font_Chinese_36.c"
                              )
 list(SORT ANIM_FRAME_SOURCES)
 message(STATUS "ANIM_FRAME_SOURCES = ${ANIM_FRAME_SOURCES}")
