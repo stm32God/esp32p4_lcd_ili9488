@@ -51,7 +51,7 @@ lv_obj_t * ui_water_height_label;
 // ====================== LVGL控件句柄 ======================
 static lv_meter_indicator_t * indic_val_global = NULL;
 static lv_obj_t * ui_solar_voltage_label = NULL;
-static lv_obj_t * ui_battery_voltage_label = NULL;
+//static lv_obj_t * ui_battery_voltage_label = NULL;
 static lv_obj_t * ui_temperature_label = NULL;
 static lv_obj_t * ui_soil_moisture_label = NULL;
 static lv_obj_t * ui_humidity_label = NULL;
@@ -65,9 +65,9 @@ static lv_obj_t * ui_dev_status_label = NULL;//设备状态标签
 
 static lv_obj_t * water_slider;
 static lv_obj_t * label_water;
- static lv_obj_t * capsule_water_bar = NULL;
- static lv_style_t style_bar_bg;
- static lv_style_t style_bar_indic;
+// static lv_obj_t * capsule_water_bar = NULL;
+// static lv_style_t style_bar_bg;
+// static lv_style_t style_bar_indic;
 uint16_t last_level = 0;
 uint8_t stable_cnt = 0;
 bool ui_ready = false;
@@ -107,6 +107,7 @@ static volatile bool g_task_dirty = false;
 //static char g_task_buf[2048] = {0};
 static char g_tasklist_buf[2048] = {0};
 static uint8_t g_tasklist_update_flag = 0;
+lv_obj_t *row_label[8];
 
 /***
  * @brief 创建UI界面 LVGL 8.3.11
@@ -716,24 +717,25 @@ lv_obj_set_style_border_width(ui_scr_setting, 2, 0);
 lv_obj_set_style_border_opa(ui_scr_setting, LV_OPA_COVER, 0);// 边框完全不透明
 lv_obj_add_flag(ui_scr_setting, LV_OBJ_FLAG_CLICKABLE);
 lv_obj_clear_flag(ui_scr_setting, LV_OBJ_FLAG_SCROLLABLE);
-    
-
-
     // ===== 【只在这里创建一次label！！】=====
     lab_task_list_label = lv_label_create(ui_scr_setting);
     lv_obj_set_width(lab_task_list_label, 400);
+    lv_label_set_recolor(lab_task_list_label, true);
     lv_label_set_long_mode(lab_task_list_label, LV_LABEL_LONG_WRAP);
     lv_obj_align(lab_task_list_label, LV_ALIGN_TOP_MID,0,10);
     lv_obj_set_style_text_font(lab_task_list_label, &lv_font_dejavu_mono_14,0);
-    lv_obj_set_style_text_color(lab_task_list_label, lv_color_hex(0x00bbff),0);
+  //  lv_obj_set_style_text_color(lab_task_list_label, lv_color_hex(0x00bbff),0);
     lv_obj_set_style_text_line_space(lab_task_list_label,1,0);
+
 }
+
 void print_task_list(void)
 {
     if(lab_task_list_label == NULL)
         return;
     if(g_task_dirty)
     {
+   //        lv_obj_set_style_text_color(lab_task_list_label, draw_color, 0);
         lv_label_set_text(lab_task_list_label, g_tasklist_buf);
         g_task_dirty = false;
     }
@@ -768,16 +770,12 @@ static void print_task_list_pretty(void)
     UBaseType_t uxArraySize, x;
     uint32_t ulTotalRunTime;
     char line_buf[128];
-
     uxArraySize = uxTaskGetNumberOfTasks();
     pxTaskStatusArray = pvPortMalloc(uxArraySize * sizeof(TaskStatus_t));
     if (pxTaskStatusArray == NULL) return;
     uxArraySize = uxTaskGetSystemState(pxTaskStatusArray, uxArraySize, &ulTotalRunTime);
-
     memset(g_tasklist_buf, 0, sizeof(g_tasklist_buf));
-    strcat(g_tasklist_buf, "Name                 St   Prio     Stack       Num\n");
- //   strcat(g_tasklist_buf, "-----------------------------------------------------------------\n");
-
+    strcat(g_tasklist_buf, "Name              St   Prio   Stack     Num\n");
     for (x = 0; x < uxArraySize; x++)
     {   
         const char *print_name = pxTaskStatusArray[x].pcTaskName;
@@ -799,24 +797,52 @@ static void print_task_list_pretty(void)
         char cState;
         switch (pxTaskStatusArray[x].eCurrentState)
         {
-            case eRunning:   cState = 'X'; break;
-            case eReady:     cState = 'R'; break;
-            case eBlocked:   cState = 'B'; break;
-            case eSuspended: cState = 'S'; break;
-            case eDeleted:   cState = 'D'; break;
-            default:         cState = '?'; break;
+            case eRunning:   
+                            cState = 'X'; //黄色
+                            break;
+            case eReady:     
+                            cState = 'R'; //绿色
+                            break;
+            case eBlocked:   
+                            cState = 'B'; //红色
+                            break;
+            case eSuspended: 
+                            cState = 'S'; //白色
+                            break;
+            case eDeleted:   
+                            cState = 'D'; //灰色
+                            break;
+            default:         
+                            cState = '?'; 
+                            break;
         }
-      
+        const char *row_color = (x % 3 == 0) ? "#ff4444 " : "#4488ff ";
+ 
         snprintf(line_buf, sizeof(line_buf),
-          "%-20s %c   %4lu %10lu %8lu\n",
+        //          "%-20s %c   %s %4lu %10lu %#888888 8lu\n",
+         "%s%-15s   %c %4lu %10lu %8lu#\n",
+            row_color,
             print_name,
             cState,
             (unsigned long)pxTaskStatusArray[x].uxCurrentPriority,
             (unsigned long)pxTaskStatusArray[x].usStackHighWaterMark,
             (unsigned long)pxTaskStatusArray[x].xTaskNumber
         );
-        strncat(g_tasklist_buf, line_buf, sizeof(g_tasklist_buf)-1);
+
+       // strncat(g_tasklist_buf, line_buf, sizeof(g_tasklist_buf)-1);
+size_t remain = sizeof(g_tasklist_buf) - strlen(g_tasklist_buf) - 1;
+        if (remain > 0)
+        {
+            strncat(g_tasklist_buf, line_buf, remain);
+        }
+        else
+        {
+            ESP_LOGW("tasklist", "buffer full, discard line");
+            break;
+        }
     }
+        //    lv_label_set_text(lab_task_list_label, g_tasklist_buf);
+
     vPortFree(pxTaskStatusArray);
     g_tasklist_update_flag = 1;
 }

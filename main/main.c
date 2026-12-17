@@ -49,7 +49,7 @@ void app_main(void)
      xTaskCreate(task_collect_tasklist,  "task_coll", 4096, NULL, 1, NULL);
     boot_screen_create();
     vTaskDelay(pdMS_TO_TICKS(100));
-/*** 
+
     boot_screen_update(5, "mutex init ok...");
     vTaskDelay(pdMS_TO_TICKS(1500));
     boot_screen_update(10, "uart dtu init ok...");
@@ -71,7 +71,7 @@ void app_main(void)
     boot_screen_update(85, "Prepare UI...");
     vTaskDelay(pdMS_TO_TICKS(1500));
     boot_screen_update(100, "Boot Success");
-    ****/
+
     vTaskDelay(pdMS_TO_TICKS(500));
     // 销毁开机页面
     boot_screen_finish();
