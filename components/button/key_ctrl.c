@@ -53,7 +53,7 @@ gpio_set_pull_mode(relay_feedback, GPIO_PULLUP_ONLY);
 void button_driver_task(void *pvParam)
 {
     button_init();
-    uint8_t    button_feedback;
+   // uint8_t    button_feedback;
     uint8_t   error = 0;
     ESP_LOGI(TAG, "hardware driver task init ok");
 
